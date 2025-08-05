@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <model name="submarine">
+    <static>false</static>
+
+    <link name="body">
+      <pose>0 0 0.2 0 0 0</pose>
+      <inertial>
+        <mass>20</mass>
+      </inertial>
+
+      <!-- Collision -->
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>0.2</radius>
+            <length>1.0</length>
+          </cylinder>
+        </geometry>
+      </collision>
+
+      <!-- Visual -->
+      <visual name="visual">
+        <geometry>
+          <cylinder>
+            <radius>0.2</radius>
+            <length>1.0</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.8 1</ambient>
+          <diffuse>0.1 0.1 0.8 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- ROS Force Plugin -->
+      <plugin name="ros_force_plugin" filename="libgazebo_ros_force_system.so">
+        <ros>
+          <remapping>cmd_vel:=/cmd_vel</remapping>
+        </ros>
+        <link_name>body</link_name>
+        <force_scaling>10</force_scaling>
+        <torque_scaling>2</torque_scaling>
+      </plugin>
+    </link>
+  </model>
+</sdf>
+

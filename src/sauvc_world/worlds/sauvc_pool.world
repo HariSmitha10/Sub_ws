@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="sauvc_pool_world">
+
+    <!-- Physics and simulation settings -->
+    <physics name="default_physics" default="true" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <gravity>0 0 -9.8</gravity>
+
+    <!-- Ambient light settings -->
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+    </scene>
+
+    <!-- Lighting -->
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.5 -1</direction>
+    </light>
+
+    <!-- ✅ Include the full qualify model (not just the mesh) -->
+    <include>
+      <uri>model://qualify</uri>
+      <name>qualify</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- ✅ Include the submarine model -->
+    <include>
+      <uri>model://submarine</uri>
+      <name>submarine</name>
+      <pose>0 0 0.3 0 0 0</pose>
+    </include>
+
+  </world>
+</sdf>
+

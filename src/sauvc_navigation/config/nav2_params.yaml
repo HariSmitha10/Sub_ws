@@ -1,0 +1,88 @@
+amcl:
+  ros__parameters:
+    use_sim_time: true
+
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: "/home/hs/sub_ws/src/sauvc_navigation/config/empty_map.yaml"
+
+planner_server:
+  ros__parameters:
+    planner_plugins: ["NavFnPlanner"]
+    NavFnPlanner:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+
+controller_server:
+  ros__parameters:
+    controller_plugins: ["FollowPath"]
+    FollowPath:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      expected_update_rate: 20.0
+      critics: ["GoalAlignCritic", "PathAlignCritic", "OscillationCritic", "ObstacleFootprintCritic", "GoalDistCritic"]
+
+      GoalAlignCritic:
+        type: "GoalAlignCritic"
+        scale: 2.0
+        tolerance: 0.1
+
+      PathAlignCritic:
+        type: "PathAlignCritic"
+        scale: 5.0
+
+      OscillationCritic:
+        type: "OscillationCritic"
+        scale: 0.1
+        oscillation_timeout: 0.5
+        forward_point_distance: 0.325
+
+      ObstacleFootprintCritic:
+        type: "ObstacleFootprintCritic"
+        scale: 10.0
+
+      GoalDistCritic:
+        type: "GoalDistCritic"
+        scale: 5.0
+        tolerance: 0.1
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: true
+
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: true
+
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: true
+
+global_costmap:
+  ros__parameters:
+    global_frame: "map"
+    robot_base_frame: "base_link"
+    update_frequency: 1.0
+    publish_frequency: 1.0
+    rolling_window: false
+    footprint: [[-0.3, -0.3], [-0.3, 0.3], [0.3, 0.3], [0.3, -0.3]]
+    plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+
+    static_layer:
+      plugin: "nav2_costmap_2d::StaticLayer"
+      map_subscribe_transient_local: true
+
+    obstacle_layer:
+      plugin: "nav2_costmap_2d::ObstacleLayer"
+      observation_sources: "laser_sensor"
+      laser_sensor:
+        sensor_frame: "laser_frame"
+        data_type: "LaserScan"
+        topic: "scan"
+        marking: true
+        clearing: true
+      observation_persistence: 0.0
+
+    inflation_layer:
+      plugin: "nav2_costmap_2d::InflationLayer"
+      inflation_radius: 0.55
+
